@@ -1,0 +1,92 @@
+﻿@page
+@model FilterPropertiesModel
+@{
+    ViewData["Title"] = "Filtrar Propriedades";
+    var temFiltro = Model.MinPrice.HasValue || Model.MaxPrice.HasValue
+        || !string.IsNullOrWhiteSpace(Model.CityName)
+        || !string.IsNullOrWhiteSpace(Model.PropertyName);
+}
+
+<h1>Filtrar Propriedades</h1>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label asp-for="MinPrice" class="form-label">Preço mínimo</label>
+        <input asp-for="MinPrice" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="MaxPrice" class="form-label">Preço máximo</label>
+        <input asp-for="MaxPrice" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="CityName" class="form-label">Cidade</label>
+        <input asp-for="CityName" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="PropertyName" class="form-label">Nome da propriedade</label>
+        <input asp-for="PropertyName" class="form-control" />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-page="FilterProperties" class="btn btn-secondary">Limpar</a>
+    </div>
+</form>
+
+<h4>Filtros aplicados</h4>
+@if (!temFiltro)
+{
+    <p class="text-muted">Nenhum filtro aplicado (mostrando todas as propriedades).</p>
+}
+else
+{
+    <ul>
+        @if (Model.MinPrice.HasValue)
+        {
+            <li>Preço mínimo: @Model.MinPrice.Value.ToString("N2")</li>
+        }
+        @if (Model.MaxPrice.HasValue)
+        {
+            <li>Preço máximo: @Model.MaxPrice.Value.ToString("N2")</li>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.CityName))
+        {
+            <li>Cidade contém: <strong>@Model.CityName</strong></li>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.PropertyName))
+        {
+            <li>Nome contém: <strong>@Model.PropertyName</strong></li>
+        }
+    </ul>
+}
+
+<h4>Resultados (@Model.Results.Count)</h4>
+@if (!Model.Results.Any())
+{
+    <p>Nenhuma propriedade encontrada com esses filtros.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Propriedade</th>
+                <th>Cidade</th>
+                <th>País</th>
+                <th>Preço por noite</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Results)
+            {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.City.Name</td>
+                    <td>@p.City.Country.CountryName</td>
+                    <td>@p.PricePerNight.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-page="Index">Voltar</a>

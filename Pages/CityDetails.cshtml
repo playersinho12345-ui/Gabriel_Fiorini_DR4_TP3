@@ -1,0 +1,29 @@
+﻿@page "{name}"
+@model CityDetailsModel
+@{
+    ViewData["Title"] = Model.City.Name;
+}
+
+<h1>@Model.City.Name</h1>
+<p class="lead">@Model.City.Country.CountryName (@Model.City.Country.CountryCode)</p>
+
+<h4>Propriedades</h4>
+
+@if (!Model.City.Properties.Any())
+{
+    <p>Nenhuma propriedade cadastrada nesta cidade.</p>
+}
+else
+{
+    <ul class="list-group mb-3">
+        @foreach (var property in Model.City.Properties)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@property.Name</span>
+                <span>@property.PricePerNight.ToString("N2") por noite</span>
+            </li>
+        }
+    </ul>
+}
+
+<a asp-page="Index">Voltar</a>

@@ -1,0 +1,38 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cidades e Propriedades";
+}
+
+<h1>Cidades e Propriedades</h1>
+<a asp-page="CreateProperty" class="btn btn-primary mb-3">Nova propriedade</a>
+<a asp-page="FilterProperties" class="btn btn-outline-primary mb-3">Filtrar propriedades</a>
+
+@if (!Model.Cities.Any())
+{
+    <p>Nenhuma cidade cadastrada.</p>
+}
+
+@foreach (var city in Model.Cities)
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong><a asp-page="CityDetails" asp-route-name="@city.Name">@city.Name</a></strong> - @city.Country.CountryName (@city.Country.CountryCode)
+        </div>
+        <ul class="list-group list-group-flush">
+            @foreach (var property in city.Properties)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>@property.Name - @property.PricePerNight.ToString("C") por noite</span>
+                    <div class="d-flex gap-3 align-items-center">
+                        <a asp-page="EditProperty" asp-route-id="@property.Id">Editar</a>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@property.Id" class="d-inline"
+                              onsubmit="return confirm('Excluir esta propriedade?');">
+                            <button type="submit" class="btn btn-link text-danger p-0">Excluir</button>
+                        </form>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+}
